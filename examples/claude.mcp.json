@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "kie": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@runapi.ai/kie-mcp"
+      ]
+    }
+  }
+}

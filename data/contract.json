@@ -1,0 +1,83 @@
+{
+  "catalog_models": [
+    "kie-upscale-image",
+    "kie-upscale-video"
+  ],
+  "actions": {
+    "kie/upscale-image": {
+      "model": "KIE",
+      "endpoint": "upscale_image",
+      "task_type": "asynchronous",
+      "models": [
+        "kie-upscale-image"
+      ],
+      "fields_by_model": {
+        "kie-upscale-image": {
+          "model": {
+            "type": "string",
+            "required": true,
+            "description": "Model slug."
+          },
+          "source_image_url": {
+            "type": "string",
+            "pattern": "^https?://",
+            "required": true,
+            "description": "Public HTTP(S) image URL, up to 20 MB; output must not exceed 67,108,864 pixels or 16,384 pixels on either side."
+          },
+          "upscale_factor": {
+            "type": "string",
+            "enum": [
+              "1",
+              "2",
+              "4",
+              "8"
+            ],
+            "default": "2",
+            "description": "Image upscale multiplier."
+          },
+          "callback_url": {
+            "type": "string",
+            "description": "Webhook URL for terminal Task delivery."
+          }
+        }
+      }
+    },
+    "kie/upscale-video": {
+      "model": "KIE",
+      "endpoint": "upscale_video",
+      "task_type": "asynchronous",
+      "models": [
+        "kie-upscale-video"
+      ],
+      "fields_by_model": {
+        "kie-upscale-video": {
+          "model": {
+            "type": "string",
+            "required": true,
+            "description": "Model slug."
+          },
+          "source_video_url": {
+            "type": "string",
+            "pattern": "^https?://",
+            "required": true,
+            "description": "Public HTTP(S) MP4, MOV, or MKV video URL, up to 50 MB and 60 seconds; over-limit videos fail the task after download."
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "1080P",
+              "2K",
+              "4K"
+            ],
+            "default": "2K",
+            "description": "Target output box, preserving aspect ratio, frame rate, frame count, and any source audio."
+          },
+          "callback_url": {
+            "type": "string",
+            "description": "Webhook URL for terminal Task delivery."
+          }
+        }
+      }
+    }
+  }
+}

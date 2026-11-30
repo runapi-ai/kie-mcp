@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "kie": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@runapi.ai/kie-mcp"
+      ]
+    }
+  }
+}

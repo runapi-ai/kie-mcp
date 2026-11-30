@@ -1,0 +1,73 @@
+{
+  "name": "@runapi.ai/kie-mcp",
+  "version": "0.1.0",
+  "description": "RunAPI KIE MCP server for image and video generation: create tasks, poll results, and check pricing across 2 model variants from Claude Code, Codex, Cursor, and VS Code.",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "bin": {
+    "kie-mcp": "dist/bin/kie-mcp.js"
+  },
+  "files": [
+    "dist",
+    "data/contract.json",
+    "examples",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/index.ts",
+    "prepack": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "runapi",
+    "runapi-ai",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-agents",
+    "claude-code",
+    "cursor",
+    "vscode",
+    "kie",
+    "kie-mcp",
+    "kie-api",
+    "video-generation",
+    "ai-video",
+    "image-generation",
+    "ai-image",
+    "ai-upscaling",
+    "upscale-image",
+    "upscale-video"
+  ],
+  "author": "RunAPI",
+  "license": "Apache-2.0",
+  "homepage": "https://runapi.ai/models/kie",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/runapi-ai/kie-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/runapi-ai/kie-mcp/issues"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "@runapi.ai/mcp-core": "0.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.14"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "mcpName": "io.github.runapi-builder/kie-mcp"
+}
